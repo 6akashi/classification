@@ -1,6 +1,5 @@
 ##
 # Load dataset
-from numpy._core.fromnumeric import mean
 import pandas as pd
 df = pd.read_csv("../data/data.csv")
 
@@ -12,6 +11,12 @@ print(df.shape)
 print("\nDataset's type")
 print(df.dtypes)
 
+##
+# Check NaNs
+print("NaN at Sentence")
+print(df["Sentence"].isna().sum())
+print("NaN at Sentiment")
+print(df["Sentiment"].isna().sum())
 ##
 # Classes percentage
 print("\nClasses percentage")
