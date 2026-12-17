@@ -113,6 +113,10 @@ print(df.head(10))
 print("NaN count")
 print(df["sentiment_id"].isna().sum())
 
+conflict_rows.groupby("Sentence")["Sentiment"].apply(
+    lambda x: " + ".join(sorted(x.unique()))
+).value_counts()
+
 ##
 # Testing function of preprocess on real data
 for sentence in df["Sentence"].head(5):
