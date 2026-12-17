@@ -10,7 +10,9 @@ print(df.shape)
 # Dataset's type
 print("\nDataset's type")
 print(df.dtypes)
-
+#Dataset info
+print("\nDataset info:")
+print(df.info())
 ##
 # Check NaNs
 print("NaN at Sentence")
@@ -61,3 +63,59 @@ print(df[df["Sentiment"] == "neutral"].sample(3))
 # The dataset also contains 520 repeated sentence occurrences and 6 fully duplicated rows. Some identical sentences have different sentiment labels.
 #
 # I will investigate these data quality issues before training the model.
+
+
+##
+#
+
+from finnews_sentiment.features.preprocess import preprocess_text
+print(preprocess_text("   GHFH    DHf"))
+
+##
+#
+#Empty rows
+
+print(df[df["Sentence"] == ""])
+print(df[df["Sentence"].str.fullmatch(r"\s*")])
+print(df[df["Sentence"].isna()])
+
+##
+# Duplicated rows
+print("task 1")
+print(df.duplicated().sum())
+print("task 2")
+print(df["Sentence"].duplicated().sum())
+##
+# COnflicts rows
+conflicts = df.groupby("Sentence")["Sentiment"].nunique()
+conflicts = conflicts[conflicts > 1]
+
+conflict_rows = df[df["Sentence"].isin(conflicts.index)]
+
+print(conflict_rows.head(10))
+print(conflicts.index)
+example = conflicts.index[0]
+
+print(df[df["Sentence"] == example].to_string(index=False))
+print(df[df["Sentence"] == example]["Sentiment"].value_counts())
+
+
+##
+#
+sentiment_mapping = {
+    "negative": 0,
+    "neutral": 1,
+    "positive": 2
+}
+
+df["sentiment_id"] = df["Sentiment"].map(sentiment_mapping)
+print(df.head(10))
+print("NaN count")
+print(df["sentiment_id"].isna().sum())
+
+##
+# Testing function of preprocess on real data
+for sentence in df["Sentence"].head(5):
+    print(f"Before preprocess: {sentence}")
+    print(f"After preprocess: {preprocess_text(sentence)}")
+    print("-"*50)

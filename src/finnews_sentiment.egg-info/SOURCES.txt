@@ -1,0 +1,12 @@
+README.md
+pyproject.toml
+src/finnews_sentiment/__init__.py
+src/finnews_sentiment.egg-info/PKG-INFO
+src/finnews_sentiment.egg-info/SOURCES.txt
+src/finnews_sentiment.egg-info/dependency_links.txt
+src/finnews_sentiment.egg-info/top_level.txt
+src/finnews_sentiment/data/load_data.py
+src/finnews_sentiment/features/preprocess.py
+src/finnews_sentiment/models/predict.py
+src/finnews_sentiment/models/train_model.py
+src/finnews_sentiment/visualization/eda.py

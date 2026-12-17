@@ -21,37 +21,40 @@ LEMMATIZER = WordNetLemmatizer()
 
 TICKER_PATTERN = re.compile(r"\b[A-Z]{2,6}\b")  # грубое приближение тикеров
 
-
-def preprocess_text(text: str) -> str:
-    """Базовая предобработка текста новости.
-
-    Шаги:
-    - приведение к нижнему регистру
-    - удаление HTML-тегов (грубое)
-    - замена тикеров специальным токеном
-    - удаление спецсимволов и цифр
-    - токенизация и лемматизация
-    - удаление стоп-слов
-    """
-    if not isinstance(text, str):
-        return ""
-
-    txt = text.lower()
-
-    # простое удаление HTML тегов
-    txt = re.sub(r"<.*?>", " ", txt)
-
-    # замена тикеров
-    txt = TICKER_PATTERN.sub(" <TICKER> ", txt)
-
-    # удаление цифр и пунктуации
-    txt = txt.translate(str.maketrans("", "", string.digits))
-    txt = txt.translate(str.maketrans("", "", string.punctuation))
-
-    tokens = nltk.word_tokenize(txt)
-    tokens = [LEMMATIZER.lemmatize(t) for t in tokens if t not in STOPWORDS and len(t) > 2]
-
-    return " ".join(tokens)
+def preprocess_text(text):
+    text = text.strip()#.lower()
+    text = " ".join(text.split())
+    return text
+# def preprocess_text(text: str) -> str:
+#     """Базовая предобработка текста новости.
+#
+#     Шаги:
+#     - приведение к нижнему регистру
+#     - удаление HTML-тегов (грубое)
+#     - замена тикеров специальным токеном
+#     - удаление спецсимволов и цифр
+#     - токенизация и лемматизация
+#     - удаление стоп-слов
+#     """
+#     if not isinstance(text, str):
+#         return ""
+#
+#     txt = text.lower()
+#
+#     # простое удаление HTML тегов
+#     txt = re.sub(r"<.*?>", " ", txt)
+#
+#     # замена тикеров
+#     txt = TICKER_PATTERN.sub(" <TICKER> ", txt)
+#
+#     # удаление цифр и пунктуации
+#     txt = txt.translate(str.maketrans("", "", string.digits))
+#     txt = txt.translate(str.maketrans("", "", string.punctuation))
+#
+#     tokens = nltk.word_tokenize(txt)
+#     tokens = [LEMMATIZER.lemmatize(t) for t in tokens if t not in STOPWORDS and len(t) > 2]
+#
+#     return " ".join(tokens)
 
 
 def clean_news_data(df: pd.DataFrame, text_col: str = "text") -> pd.DataFrame:
