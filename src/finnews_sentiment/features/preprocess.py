@@ -10,13 +10,13 @@ import nltk
 # nltk.download("punkt")
 # nltk.download("wordnet")
 # nltk.download("stopwords")
-
-from nltk.corpus import stopwords
-from nltk.stem import WordNetLemmatizer
-
-
-STOPWORDS = set(stopwords.words("english"))
-LEMMATIZER = WordNetLemmatizer()
+#
+# from nltk.corpus import stopwords
+# from nltk.stem import WordNetLemmatizer
+#
+#
+# STOPWORDS = set(stopwords.words("english"))
+# LEMMATIZER = WordNetLemmatizer()
 
 
 TICKER_PATTERN = re.compile(r"\b[A-Z]{2,6}\b")  # грубое приближение тикеров
