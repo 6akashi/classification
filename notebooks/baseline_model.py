@@ -27,25 +27,41 @@ print("\nSentiment: ")
 print(y.head(3))
 ## Train/Test Split
 #
-from sklearn.model_selection import train_test_split
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y,
-    test_size = 0.2,
-    random_state = 42,
-    stratify = y
-)
+# from sklearn.model_selection import train_test_split
+# X_train, X_test, y_train, y_test = train_test_split(
+#     X, y,
+#     test_size = 0.2,
+#     random_state = 42,
+#     stratify = y
+# )
+#
+# print("Shapes: ")
+# print(X_train.shape)
+# print(X_test.shape)
+# print(y_train.shape)
+# print(y_test.shape)
+# # classes percentages
+# print("percentages of classes in train")
+# print(y_train.value_counts(normalize=True) * 100)
+# print("percentages of classes in test")
+# print(y_test.value_counts(normalize=True) * 100)
+from sklearn.model_selection import train_test_split, GroupShuffleSplit
 
-print("Shapes: ")
-print(X_train.shape)
-print(X_test.shape)
-print(y_train.shape)
-print(y_test.shape)
-# classes percentages
-print("percentages of classes in train")
-print(y_train.value_counts(normalize=True) * 100)
-print("percentages of classes in test")
-print(y_test.value_counts(normalize=True) * 100)
+groups = pd.factorize(X)[0]
 
+spliter = GroupShuffleSplit(n_splits = 1, test_size = 0.2, random_state = 42)
+
+train_idx, test_idx = next(spliter.split(X, y, groups))
+
+X_train = X.iloc[train_idx]
+X_test = X.iloc[test_idx]
+
+y_train = y.iloc[train_idx]
+y_test = y.iloc[test_idx]
+
+print(X_train.shape, X_test.shape)
+print(y_train.shape, y_test.shape)
+print(len(set(X_train) & set(X_test)))
 ##
 # Text vectorizing
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -112,11 +128,11 @@ print(cm)
 
 | Metric | Score |
 |---|---:|
-| Accuracy | 0.700 |
-| Macro F1 | 0.56 |
-| Weighted F1 | 0.67 |
-| Negative F1 | 0.18 |
-| Neutral F1 | 0.79 |
+| Accuracy | 0.73 |
+| Macro F1 | 0.62 |
+| Weighted F1 | 0.70 |
+| Negative F1 | 0.33 |
+| Neutral F1 | 0.81 |
 | Positive F1 | 0.71 |
 
 ### Observations
